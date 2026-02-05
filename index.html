@@ -1,0 +1,120 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const products = [
+        { id: 1, name: "Stanley Tumbler", price: 25, img: "https://via.placeholder.com/200x200?text=Stanley+Tumbler" },
+        { id: 2, name: "Reusable Cup", price: 15, img: "https://via.placeholder.com/200x200?text=Reusable+Cup" },
+        { id: 3, name: "Canvas Bag", price: 20, img: "https://via.placeholder.com/200x200?text=Canvas+Bag" },
+        { id: 4, name: "Stanley Bottle", price: 30, img: "https://via.placeholder.com/200x200?text=Stanley+Bottle" },
+        { id: 5, name: "Travel Mug", price: 18, img: "https://via.placeholder.com/200x200?text=Travel+Mug" },
+        { id: 6, name: "Tote Bag", price: 22, img: "https://via.placeholder.com/200x200?text=Tote+Bag" },
+        { id: 7, name: "Insulated Cup", price: 16, img: "https://via.placeholder.com/200x200?text=Insulated+Cup" },
+        // 35 new products below
+        { id: 8, name: "Stanley Flask", price: 28, img: "https://via.placeholder.com/200x200?text=Stanley+Flask" },
+        { id: 9, name: "Eco-Friendly Bag", price: 19, img: "https://via.placeholder.com/200x200?text=Eco-Friendly+Bag" },
+        { id: 10, name: "Ceramic Mug", price: 12, img: "https://via.placeholder.com/200x200?text=Ceramic+Mug" },
+        { id: 11, name: "Stanley Cooler", price: 35, img: "https://via.placeholder.com/200x200?text=Stanley+Cooler" },
+        { id: 12, name: "Backpack", price: 40, img: "https://via.placeholder.com/200x200?text=Backpack" },
+        { id: 13, name: "Plastic Cup", price: 8, img: "https://via.placeholder.com/200x200?text=Plastic+Cup" },
+        { id: 14, name: "Stanley Quencher", price: 32, img: "https://via.placeholder.com/200x200?text=Stanley+Quencher" },
+        { id: 15, name: "Messenger Bag", price: 25, img: "https://via.placeholder.com/200x200?text=Messenger+Bag" },
+        { id: 16, name: "Glass Tumbler", price: 14, img: "https://via.placeholder.com/200x200?text=Glass+Tumbler" },
+        { id: 17, name: "Stanley Adventure", price: 38, img: "https://via.placeholder.com/200x200?text=Stanley+Adventure" },
+        { id: 18, name: "Duffle Bag", price: 45, img: "https://via.placeholder.com/200x200?text=Duffle+Bag" },
+        { id: 19, name: "Stainless Steel Cup", price: 17, img: "https://via.placeholder.com/200x200?text=Stainless+Steel+Cup" },
+        { id: 20, name: "Stanley Classic", price: 26, img: "https://via.placeholder.com/200x200?text=Stanley+Classic" },
+        { id: 21, name: "Laptop Bag", price: 50, img: "https://via.placeholder.com/200x200?text=Laptop+Bag" },
+        { id: 22, name: "Travel Cup", price: 13, img: "https://via.placeholder.com/200x200?text=Travel+Cup" },
+        { id: 23, name: "Stanley IceFlow", price: 29, img: "https://via.placeholder.com/200x200?text=Stanley+IceFlow" },
+        { id: 24, name: "Beach Bag", price: 23, img: "https://via.placeholder.com/200x200?text=Beach+Bag" },
+        { id: 25, name: "Bamboo Mug", price: 11, img: "https://via.placeholder.com/200x200?text=Bamboo+Mug" },
+        { id: 26, name: "Stanley Go", price: 27, img: "https://via.placeholder.com/200x200?text=Stanley+Go" },
+        { id: 27, name: "Gym Bag", price: 30, img: "https://via.placeholder.com/200x200?text=Gym+Bag" },
+        { id: 28, name: "Porcelain Cup", price: 10, img: "https://via.placeholder.com/200x200?text=Porcelain+Cup" },
+        { id: 29, name: "Stanley Trigger", price: 31, img: "https://via.placeholder.com/200x200?text=Stanley+Trigger" },
+        { id: 30, name: "Shopping Tote", price: 18, img: "https://via.placeholder.com/200x200?text=Shopping+Tote" },
+        { id: 31, name: "Enamel Mug", price: 16, img: "https://via.placeholder.com/200x200?text=Enamel+Mug" },
+        { id: 32, name: "Stanley Master", price: 33, img: "https://via.placeholder.com/200x200?text=Stanley+Master" },
+        { id: 33, name: "Crossbody Bag", price: 24, img: "https://via.placeholder.com/200x200?text=Crossbody+Bag" },
+        { id: 34, name: "Silicone Cup", price: 9, img: "https://via.placeholder.com/200x200?text=Silicone+Cup" },
+        { id: 35, name: "Stanley Legend", price: 34, img: "https://via.placeholder.com/200x200?text=Stanley+Legend" },
+        { id: 36, name: "Weekend Bag", price: 42, img: "https://via.placeholder.com/200x200?text=Weekend+Bag" },
+        { id: 37, name: "Paper Cup Holder", price: 7, img: "https://via.placeholder.com/200x200?text=Paper+Cup+Holder" },
+        { id: 38, name: "Stanley FlowState", price: 36, img: "https://via.placeholder.com/200x200?text=Stanley+FlowState" },
+        { id: 39, name: "Hiking Bag", price: 48, img: "https://via.placeholder.com/200x200?text=Hiking+Bag" },
+        { id: 40, name: "Crystal Glass Cup", price: 15, img: "https://via.placeholder.com/200x200?text=Crystal+Glass+Cup" },
+        { id: 41, name: "Stanley Elite", price: 37, img: "https://via.placeholder.com/200x200?text=Stanley+Elite" },
+        { id: 42, name: "Reusable Straw Set", price: 6, img: "https://via.placeholder.com/200x200?text=Reusable+Straw+Set" }
+    ];
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartCount = document.getElementById('cart-count');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const cartSection = document.getElementById('cart');
+    const productGrid = document.querySelector('.product-grid');
+
+    function loadProducts() {
+        products.forEach(product => {
+            const productDiv = document.createElement('div');
+            productDiv.className = 'product';
+            productDiv.dataset.id = product.id;
+            productDiv.dataset.name = product.name;
+            productDiv.dataset.price = product.price;
+            productDiv.innerHTML = `
+                <img src="${product.img}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>$${product.price}.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            `;
+            productGrid.appendChild(productDiv);
+        });
+    }
+
+    function updateCart() {
+        cartCount.textContent = cart.length;
+        cartItems.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - $${item.price}`;
+            cartItems.appendChild(li);
+            total += item.price;
+        });
+        cartTotal.textContent = total;
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    loadProducts();
+
+    productGrid.addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-to-cart')) {
+            const productDiv = e.target.parentElement;
+            const item = {
+                id: productDiv.dataset.id,
+                name: productDiv.dataset.name,
+                price: parseFloat(productDiv.dataset.price)
+            };
+            cart.push(item);
+            updateCart();
+        }
+    });
+
+    document.querySelector('a[href="#cart"]').addEventListener('click', (e) => {
+        e.preventDefault();
+        cartSection.classList.toggle('hidden');
+    });
+
+    document.getElementById('checkout').addEventListener('click', () => {
+        alert('Checkout functionality not implemented. Integrate with a payment gateway like Stripe.');
+    });
+
+    updateCart();
+});
+Updated HTML (index.html)
+Make sure the <div class="product-grid"> is empty in your HTML, like this:
+
+html
+
+Copy code
+<div class="product-grid">
+    <!-- Products will be loaded here by JS -->
+</div>
